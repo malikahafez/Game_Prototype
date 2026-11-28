@@ -1,63 +1,115 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+[System.Serializable]
+public class CutsceneSetConfig
+{
+    public string label;                        // e.g., "0 - Intro (Greenland)"
+    public GameObject dioramaSetRoot;           // Parent holding the 3D set, lights, VCams, and Director
+    public PlayableDirector director;
+    public Material skyboxMaterial;             // Custom skybox for this diorama
+    public string flagToSetOnFinish;            // e.g., "introWatched", "watchedU33Cutscene"
+    [TextArea(3, 6)]
+    public string loadingRecapSummary;          // Story recap shown while loading the next scene
+}
+
 /// <summary>
 /// Plays the appropriate Timeline & Cinemachine cutscene in 04_TransitionCutscene,
-/// then transitions to either the next level or 00_MainMenu.
+/// swaps 3D diorama sets & skyboxes, displays subtitles, allows skipping,
+/// and shows a story recap loading screen while asynchronously loading the destination scene.
 /// </summary>
 public class TransitionCutsceneController : MonoBehaviour
 {
-    [Header("Timeline Playable Directors")]
-    public PlayableDirector cutscene1Director; // After Level 1 (U-33 backstory)
-    public PlayableDirector cutscene2Director; // After Level 2 (Storm & Caprona arrival)
-    public PlayableDirector cutscene3Director; // After Level 3 (Ending)
+    [Header("Cutscene Sets (0 = Intro, 1 = L1->L2, 2 = L2->L3, 3 = L3 Ending)")]
+    public CutsceneSetConfig[] cutsceneSets;
 
-    [Header("Optional Skip Button")]
+    [Header("Subtitles & Skip UI")]
+    public TextMeshProUGUI subtitleText;
     public Button skipCutsceneButton;
+    public KeyCode skipKey = KeyCode.Space;
 
-    private PlayableDirector activeDirector;
+    [Header("Loading Recap Screen UI (In 04_TransitionCutscene)")]
+    public GameObject loadingRecapPanel;
+    public TextMeshProUGUI recapStoryText;
+    public Slider loadingProgressBar;
+    public float minRecapDisplaySeconds = 4.0f;
+
+    private CutsceneSetConfig activeSet;
     private string destinationScene = "00_MainMenu";
+    private bool isFinishing = false;
 
     private void Start()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        int cutsceneIndex = 1;
+        if (loadingRecapPanel != null) loadingRecapPanel.SetActive(false);
+        if (subtitleText != null) subtitleText.text = "";
+
+        int cutsceneIndex = 0;
         if (StoryStateManager.Instance != null)
         {
             cutsceneIndex = StoryStateManager.Instance.cutsceneToPlay;
             destinationScene = StoryStateManager.Instance.postCutsceneDestinationScene;
         }
 
-        // Disable all directors first
-        if (cutscene1Director != null) cutscene1Director.gameObject.SetActive(false);
-        if (cutscene2Director != null) cutscene2Director.gameObject.SetActive(false);
-        if (cutscene3Director != null) cutscene3Director.gameObject.SetActive(false);
+        cutsceneIndex = Mathf.Clamp(cutsceneIndex, 0, cutsceneSets.Length - 1);
 
-        // Select the matching Timeline
-        switch (cutsceneIndex)
+        // Disable all diorama sets first
+        for (int i = 0; i < cutsceneSets.Length; i++)
         {
-            case 1: activeDirector = cutscene1Director; break;
-            case 2: activeDirector = cutscene2Director; break;
-            case 3: activeDirector = cutscene3Director; break;
+            if (cutsceneSets[i].dioramaSetRoot != null)
+                cutsceneSets[i].dioramaSetRoot.SetActive(false);
+            if (cutsceneSets[i].director != null)
+                cutsceneSets[i].director.gameObject.SetActive(false);
         }
+
+        // Activate only the chosen set, skybox, and PlayableDirector
+        activeSet = cutsceneSets[cutsceneIndex];
+
+        if (activeSet.skyboxMaterial != null)
+        {
+            RenderSettings.skybox = activeSet.skyboxMaterial;
+            DynamicGI.UpdateEnvironment();
+        }
+
+        if (activeSet.dioramaSetRoot != null)
+            activeSet.dioramaSetRoot.SetActive(true);
 
         if (skipCutsceneButton != null)
             skipCutsceneButton.onClick.AddListener(FinishCutscene);
 
-        if (activeDirector != null)
+        if (activeSet.director != null)
         {
-            activeDirector.gameObject.SetActive(true);
-            activeDirector.stopped += OnTimelineFinished;
-            activeDirector.Play();
+            activeSet.director.gameObject.SetActive(true);
+            activeSet.director.stopped += OnTimelineFinished;
+            activeSet.director.Play();
         }
         else
         {
             FinishCutscene();
         }
+    }
+
+    private void Update()
+    {
+        if (!isFinishing && Input.GetKeyDown(skipKey))
+        {
+            FinishCutscene();
+        }
+    }
+
+    /// <summary>
+    /// Target method for Timeline Signal Receivers to display subtitles.
+    /// </summary>
+    public void SetSubtitle(string line)
+    {
+        if (subtitleText != null)
+            subtitleText.text = line;
     }
 
     private void OnTimelineFinished(PlayableDirector director)
@@ -67,9 +119,53 @@ public class TransitionCutsceneController : MonoBehaviour
 
     public void FinishCutscene()
     {
-        if (activeDirector != null)
-            activeDirector.stopped -= OnTimelineFinished;
+        if (isFinishing) return;
+        isFinishing = true;
 
-        SceneManager.LoadScene(destinationScene);
+        if (activeSet != null && activeSet.director != null)
+        {
+            activeSet.director.stopped -= OnTimelineFinished;
+            activeSet.director.Stop();
+        }
+
+        if (skipCutsceneButton != null) skipCutsceneButton.gameObject.SetActive(false);
+        if (subtitleText != null) subtitleText.text = "";
+
+        if (StoryStateManager.Instance != null && !string.IsNullOrEmpty(activeSet.flagToSetOnFinish))
+        {
+            StoryStateManager.Instance.SetFlag(activeSet.flagToSetOnFinish);
+        }
+
+        StartCoroutine(LoadDestinationWithRecap());
+    }
+
+    private IEnumerator LoadDestinationWithRecap()
+    {
+        if (loadingRecapPanel != null)
+        {
+            loadingRecapPanel.SetActive(true);
+            if (recapStoryText != null)
+                recapStoryText.text = activeSet != null ? activeSet.loadingRecapSummary : "";
+        }
+
+        float timer = 0f;
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(destinationScene);
+        asyncLoad.allowSceneActivation = false;
+
+        while (!asyncLoad.isDone)
+        {
+            timer += Time.deltaTime;
+            float loadProgress = Mathf.Clamp01(asyncLoad.progress / 0.9f);
+            float timeProgress = Mathf.Clamp01(timer / minRecapDisplaySeconds);
+
+            if (loadingProgressBar != null)
+                loadingProgressBar.value = Mathf.Min(loadProgress, timeProgress);
+
+            if (asyncLoad.progress >= 0.9f && timer >= minRecapDisplaySeconds)
+            {
+                asyncLoad.allowSceneActivation = true;
+            }
+            yield return null;
+        }
     }
 }

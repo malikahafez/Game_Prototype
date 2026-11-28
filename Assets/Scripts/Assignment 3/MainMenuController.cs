@@ -82,7 +82,13 @@ public class MainMenuController : MonoBehaviour
     public void OnStartClicked()
     {
         PlayClickSound();
-        LoadLevel(level1SceneName);
+        // LoadLevel(level1SceneName);
+        if (StoryStateManager.Instance != null)
+        {
+            StoryStateManager.Instance.cutsceneToPlay = 0;
+            StoryStateManager.Instance.postCutsceneDestinationScene = "01_Level1_CapeFarewell";
+        }
+        SceneManager.LoadScene("04_TransitionCutscene");
     }
 
     /// <summary>

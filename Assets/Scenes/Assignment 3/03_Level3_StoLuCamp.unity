@@ -3202,7 +3202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 432f90f7926de894f929bfbd5beac920, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HiddenObjectManager
-  levelCompletionFlag: act3Complete
+  levelCompletionFlag: gameComplete
   requiredFlagToCompleteLevel: lysRescued
   maxHintsAllowed: 5
   hintCoinCost: 25
@@ -3234,7 +3234,7 @@ MonoBehaviour:
   levelEndCutsceneStory: 
   cutsceneDuration: 5
   skipCutsceneButton: {fileID: 0}
-  levelActNumber: 2
+  levelActNumber: 3
   transitionCutsceneSceneName: 04_TransitionCutscene
   nextLevelSceneName: 03_Level3_StoLuCamp
   mainMenuSceneName: 00_MainMenu

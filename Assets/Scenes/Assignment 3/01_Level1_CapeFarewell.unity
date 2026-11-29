@@ -744,7 +744,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: a50d33b3626d2974a8f4283728b1e2a4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 7aaca71c1699a954db6f587c4520c2b1, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.267
   m_Pitch: 1
@@ -4258,8 +4258,8 @@ MonoBehaviour:
   category: 0
   itemID: fishinghat
   displayPrompt: Fishing Hat
-  loreDescription: An early 20th-century brass compass recovered from the shore.
-  itemIcon: {fileID: 0}
+  loreDescription: An old fisherman's hat found in Cape Farewell.
+  itemIcon: {fileID: 265258072511570959, guid: b30fca9d212c6d34c9a38dfcbec8ed3e, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: c97f22f0fd50b3542897ffdc328f233b, type: 2}
@@ -6044,7 +6044,9 @@ MonoBehaviour:
   itemID: thermos
   displayPrompt: Thermos
   loreDescription: A thermos found floating and swirling in the sea at Cape Farewell.
-  itemIcon: {fileID: 0}
+    Contains the manuscript describing the adventures of Bowen J Tyler and the crew
+    of the U-33.
+  itemIcon: {fileID: 21300000, guid: 04c300c09548a1d408e48a96d17cb2d7, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: collectedThermos
   npcHintDialogue: {fileID: 11400000, guid: 277690e77ebf63e48a7887e86604dccd, type: 2}
@@ -7576,8 +7578,9 @@ MonoBehaviour:
   category: 0
   itemID: compass
   displayPrompt: Compass
-  loreDescription: An early 20th-century brass compass recovered from the shore.
-  itemIcon: {fileID: 0}
+  loreDescription: An early 20th-century brass compass recovered from the shore in
+    Greenland.
+  itemIcon: {fileID: -1800789673300185954, guid: 2890606928110b4499b0ff554bf004a1, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: cb3beec462b8c024fb1afc2299804009, type: 2}
@@ -8693,7 +8696,7 @@ MonoBehaviour:
   itemID: lifejacket
   displayPrompt: Life Jacket
   loreDescription: Safety first! Helps the wearer float in bodies of water.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: -3124869278333591453, guid: 8151229b71f16df41b0c85ea4af46301, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 57172aa90c4a5184c9ef5504833ee252, type: 2}
@@ -9994,8 +9997,8 @@ MonoBehaviour:
   category: 0
   itemID: wheel
   displayPrompt: Ship Wheel
-  loreDescription: A ship wheel from some shipwreck.
-  itemIcon: {fileID: 0}
+  loreDescription: A ship wheel from some old shipwreck.
+  itemIcon: {fileID: 4123326479175548991, guid: c3eccb494f52b6b4489428f3a4db0510, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 2b321a985aeb1e344bc8813d544289e6, type: 2}
@@ -12540,8 +12543,8 @@ MonoBehaviour:
   category: 0
   itemID: sextant
   displayPrompt: Sextant
-  loreDescription: A nautical tool for navigation at sea.
-  itemIcon: {fileID: 0}
+  loreDescription: A brass nautical tool for navigation at sea.
+  itemIcon: {fileID: -2607261771286467951, guid: 756996efa45c6be44bbcdc2fde7270d1, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 8cd807223ce0fca48a521281223e8b85, type: 2}

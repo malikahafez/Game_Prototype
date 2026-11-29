@@ -13675,6 +13675,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5691197800620987132, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
+      propertyPath: gridContainer
+      value: 
+      objectReference: {fileID: 1266109448}
     - target: {fileID: 6126720319922894172, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -13704,6 +13708,11 @@ RectTransform:
 --- !u!1 &1266109447 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4901995109601619256, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
+  m_PrefabInstance: {fileID: 1266109445}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1266109448 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 933819378176599311, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
   m_PrefabInstance: {fileID: 1266109445}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1269445709

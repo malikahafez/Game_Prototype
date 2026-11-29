@@ -3196,6 +3196,8 @@ PlayableDirector:
     value: {fileID: 558708668}
   - key: {fileID: -4343503237031157382, guid: a63c84629781c8445b4cc199be366a90, type: 2}
     value: {fileID: 1408240083}
+  - key: {fileID: -4037241494056330702, guid: a63c84629781c8445b4cc199be366a90, type: 2}
+    value: {fileID: 154535961}
   m_ExposedReferences:
     m_References:
     - d4c755f044c846346a6810c17c78496e: {fileID: 996462002}
@@ -10927,7 +10929,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &926496107
 Transform:
   m_ObjectHideFlags: 0
@@ -20120,7 +20122,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 60.000004
+  field of view: 51.4
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -20146,8 +20148,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1417251027}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25600824, y: 0.013461171, z: 0.009777902, w: 0.96653146}
-  m_LocalPosition: {x: 41.82591, y: 19.4, z: 24.354992}
+  m_LocalRotation: {x: 0, y: -0.9999802, z: 0, w: 0.0063023544}
+  m_LocalPosition: {x: -12.824089, y: 184.1, z: 282.90048}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

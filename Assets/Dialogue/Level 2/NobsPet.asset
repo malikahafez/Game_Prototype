@@ -17,7 +17,7 @@ MonoBehaviour:
   - speakerName: Nobs
     speakerPortrait: {fileID: 3627091933096636603, guid: a81d6cdb89a9d3242b9f013a633b6a6b, type: 3}
     text: '*Woof!*'
-    voiceOrFoleyClip: {fileID: 0}
+    voiceOrFoleyClip: {fileID: 8300000, guid: f4af785263a192243b9e405c719f8011, type: 3}
   highPenaltyLines: []
   flagToSetWhenFinished: 
   hasPlayerChoice: 1

@@ -17,7 +17,7 @@ MonoBehaviour:
   - speakerName: Vacationer
     speakerPortrait: {fileID: 5495316049830206490, guid: af3e03d075a8238498e997b39f4b5410, type: 3}
     text: Haha, glad someone appreciates the crisp Arctic breeze!
-    voiceOrFoleyClip: {fileID: 0}
+    voiceOrFoleyClip: {fileID: 8300000, guid: d5884660a1b47724f87809c8bd9e739e, type: 3}
   highPenaltyLines: []
   flagToSetWhenFinished: metVacationer
   hasPlayerChoice: 0

@@ -18,20 +18,20 @@ MonoBehaviour:
     speakerPortrait: {fileID: 5495316049830206490, guid: af3e03d075a8238498e997b39f4b5410, type: 3}
     text: Careful on the ice, friend! The wind off Cape Farewell has been blowing
       wreckage ashore all morning.
-    voiceOrFoleyClip: {fileID: 0}
+    voiceOrFoleyClip: {fileID: 8300000, guid: d5884660a1b47724f87809c8bd9e739e, type: 3}
   - speakerName: Vacationer
     speakerPortrait: {fileID: 5495316049830206490, guid: af3e03d075a8238498e997b39f4b5410, type: 3}
     text: Something metallic is bobbing out near the surf...
-    voiceOrFoleyClip: {fileID: 0}
+    voiceOrFoleyClip: {fileID: 8300000, guid: d5884660a1b47724f87809c8bd9e739e, type: 3}
   - speakerName: Vacationer
     speakerPortrait: {fileID: 5495316049830206490, guid: af3e03d075a8238498e997b39f4b5410, type: 3}
     text: 'and I spotted scattered fishing gear and boat supplies along the rocks.  '
-    voiceOrFoleyClip: {fileID: 0}
+    voiceOrFoleyClip: {fileID: 8300000, guid: d5884660a1b47724f87809c8bd9e739e, type: 3}
   - speakerName: Vacationer
     speakerPortrait: {fileID: 5495316049830206490, guid: af3e03d075a8238498e997b39f4b5410, type: 3}
     text: "Gather what you need and rig a fishing pole\u2014let's see what washed
       in!"
-    voiceOrFoleyClip: {fileID: 0}
+    voiceOrFoleyClip: {fileID: 8300000, guid: d5884660a1b47724f87809c8bd9e739e, type: 3}
   highPenaltyLines: []
   flagToSetWhenFinished: 
   hasPlayerChoice: 1

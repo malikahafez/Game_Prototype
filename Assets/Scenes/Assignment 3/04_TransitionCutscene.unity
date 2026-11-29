@@ -473,6 +473,8 @@ PlayableDirector:
     value: {fileID: 1057568851}
   - key: {fileID: -6442038845638748112, guid: 70ecb6ee8e8b77e45b6e2ae81afb9e01, type: 2}
     value: {fileID: 1994984151}
+  - key: {fileID: -7718290252440564068, guid: 70ecb6ee8e8b77e45b6e2ae81afb9e01, type: 2}
+    value: {fileID: 558708668}
   m_ExposedReferences:
     m_References:
     - bc61e1f6fa77ff34fa77d5600bb06e09: {fileID: 1636754255}
@@ -3188,6 +3190,12 @@ PlayableDirector:
     value: {fileID: 1693121618}
   - key: {fileID: -1818127053658676779, guid: a63c84629781c8445b4cc199be366a90, type: 2}
     value: {fileID: 332003950}
+  - key: {fileID: -1247915666977178981, guid: a63c84629781c8445b4cc199be366a90, type: 2}
+    value: {fileID: 546130399}
+  - key: {fileID: 4204727026948225333, guid: a63c84629781c8445b4cc199be366a90, type: 2}
+    value: {fileID: 558708668}
+  - key: {fileID: -4343503237031157382, guid: a63c84629781c8445b4cc199be366a90, type: 2}
+    value: {fileID: 1408240083}
   m_ExposedReferences:
     m_References:
     - d4c755f044c846346a6810c17c78496e: {fileID: 996462002}
@@ -3858,7 +3866,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: The island of Caprona!
+  m_text: With the hope that someone may read our story...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 781e2fe992ed4f247aeabff24c048661, type: 2}
   m_sharedMaterial: {fileID: -3276226273878354932, guid: 781e2fe992ed4f247aeabff24c048661, type: 2}
@@ -19922,6 +19930,135 @@ CapsuleCollider:
   m_Height: 0.027573025
   m_Direction: 1
   m_Center: {x: 0.0013778605, y: 0.0010149458, z: 0.0010286963}
+--- !u!1 &1408240082
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1408240084}
+  - component: {fileID: 1408240083}
+  m_Layer: 0
+  m_Name: BGM (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1408240083
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408240082}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.267
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1408240084
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408240082}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 70.02591, y: 0, z: 45.65047}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1417251027
 GameObject:
   m_ObjectHideFlags: 0
@@ -19983,7 +20120,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 51.4
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -20009,8 +20146,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1417251027}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.9999802, z: 0, w: 0.0063023544}
-  m_LocalPosition: {x: -12.824089, y: 184.1, z: 282.90048}
+  m_LocalRotation: {x: 0.25600824, y: 0.013461171, z: 0.009777902, w: 0.96653146}
+  m_LocalPosition: {x: 41.82591, y: 19.4, z: 24.354992}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28527,3 +28664,4 @@ SceneRoots:
   - {fileID: 666992973}
   - {fileID: 546130398}
   - {fileID: 558708669}
+  - {fileID: 1408240084}

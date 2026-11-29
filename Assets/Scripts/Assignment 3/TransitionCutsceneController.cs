@@ -9,9 +9,19 @@ using UnityEngine.UI;
 public class CutsceneSetConfig
 {
     public string label;                        // e.g., "0 - Intro (Greenland)"
-    public GameObject dioramaSetRoot;           // Parent holding the 3D set, lights, VCams, and Director
+    public GameObject dioramaSetRoot;           // Parent holding the 3D set, VCams, and Director
     public PlayableDirector director;
     public Material skyboxMaterial;             // Custom skybox for this diorama
+
+    [Header("Directional Light Settings")]
+    [Tooltip("Option A: Assign a dedicated Directional Light inside this diorama set (auto-toggles on/off).")]
+    public Light dioramaDirectionalLight;
+    [Tooltip("Option B: Used if 'Diorama Directional Light' is left empty—rotates and tints the shared scene Directional Light.")]
+    public Vector3 lightEulerRotation = new Vector3(50f, -30f, 0f);
+    public Color lightColor = Color.white;
+    public float lightIntensity = 1.0f;
+
+    [Header("Progression & Loading Recap")]
     public string flagToSetOnFinish;            // e.g., "introWatched", "watchedU33Cutscene"
     [TextArea(3, 6)]
     public string loadingRecapSummary;          // Story recap shown while loading the next scene
@@ -19,13 +29,17 @@ public class CutsceneSetConfig
 
 /// <summary>
 /// Plays the appropriate Timeline & Cinemachine cutscene in 04_TransitionCutscene,
-/// swaps 3D diorama sets & skyboxes, displays subtitles, allows skipping,
-/// and shows a story recap loading screen while asynchronously loading the destination scene.
+/// swaps 3D diorama sets, skyboxes, and directional lighting, displays subtitles,
+/// allows skipping, and shows a story recap loading screen.
 /// </summary>
 public class TransitionCutsceneController : MonoBehaviour
 {
     [Header("Cutscene Sets (0 = Intro, 1 = L1->L2, 2 = L2->L3, 3 = L3 Ending)")]
     public CutsceneSetConfig[] cutsceneSets;
+
+    [Header("Shared Scene Directional Light (Optional)")]
+    [Tooltip("Assign the main scene Directional Light if using Option B (shared light rotation/color/intensity).")]
+    public Light sceneDirectionalLight;
 
     [Header("Subtitles & Skip UI")]
     public TextMeshProUGUI subtitleText;
@@ -59,23 +73,21 @@ public class TransitionCutsceneController : MonoBehaviour
 
         cutsceneIndex = Mathf.Clamp(cutsceneIndex, 0, cutsceneSets.Length - 1);
 
-        // Disable all diorama sets first
+        // Disable all diorama sets and per-set directional lights first
         for (int i = 0; i < cutsceneSets.Length; i++)
         {
             if (cutsceneSets[i].dioramaSetRoot != null)
                 cutsceneSets[i].dioramaSetRoot.SetActive(false);
             if (cutsceneSets[i].director != null)
                 cutsceneSets[i].director.gameObject.SetActive(false);
+            if (cutsceneSets[i].dioramaDirectionalLight != null)
+                cutsceneSets[i].dioramaDirectionalLight.gameObject.SetActive(false);
         }
 
-        // Activate only the chosen set, skybox, and PlayableDirector
+        // Activate only the chosen set, skybox, directional light, and PlayableDirector
         activeSet = cutsceneSets[cutsceneIndex];
 
-        if (activeSet.skyboxMaterial != null)
-        {
-            RenderSettings.skybox = activeSet.skyboxMaterial;
-            DynamicGI.UpdateEnvironment();
-        }
+        ApplyEnvironmentAndLighting(activeSet);
 
         if (activeSet.dioramaSetRoot != null)
             activeSet.dioramaSetRoot.SetActive(true);
@@ -93,6 +105,35 @@ public class TransitionCutsceneController : MonoBehaviour
         {
             FinishCutscene();
         }
+    }
+
+    private void ApplyEnvironmentAndLighting(CutsceneSetConfig set)
+    {
+        if (set.skyboxMaterial != null)
+        {
+            RenderSettings.skybox = set.skyboxMaterial;
+        }
+
+        // Option A: Dedicated Directional Light per diorama set
+        if (set.dioramaDirectionalLight != null)
+        {
+            if (sceneDirectionalLight != null)
+                sceneDirectionalLight.gameObject.SetActive(false);
+
+            set.dioramaDirectionalLight.gameObject.SetActive(true);
+            RenderSettings.sun = set.dioramaDirectionalLight;
+        }
+        // Option B: Shared scene Directional Light adjusted per diorama
+        else if (sceneDirectionalLight != null)
+        {
+            sceneDirectionalLight.gameObject.SetActive(true);
+            sceneDirectionalLight.transform.rotation = Quaternion.Euler(set.lightEulerRotation);
+            sceneDirectionalLight.color = set.lightColor;
+            sceneDirectionalLight.intensity = set.lightIntensity;
+            RenderSettings.sun = sceneDirectionalLight;
+        }
+
+        DynamicGI.UpdateEnvironment();
     }
 
     private void Update()

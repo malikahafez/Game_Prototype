@@ -1710,7 +1710,7 @@ MonoBehaviour:
   displayPrompt: Pearl Necklace
   loreDescription: Lys's pearl necklace. The only other thing she was able to keep
     after surviving two shipwrecks.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: -8404747038130497793, guid: 6d6ce44ad0d087147877c76912163933, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: a179a0ea4506c624197f9bc0fc9bdd24, type: 2}
@@ -4304,7 +4304,7 @@ MonoBehaviour:
   displayPrompt: Fox Skin
   loreDescription: A fox's skin stretched out to dry in the sun. Probably used for
     Sto-Lu garments.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: -8043351009149702649, guid: 4e8cb2a8ba3b94247a884515a7ae829b, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 04e8e249f10cb354f846dfd0cf7c1f28, type: 2}
@@ -4536,7 +4536,7 @@ MonoBehaviour:
   displayPrompt: Stone Spear
   loreDescription: A primitve stone spear created by the Sto-Lu. Used for hunting
     large prey.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 21300000, guid: c1b411fe87b7c7747a2325ebf32f7462, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: cd04ccb1f2d2ec644b3f14fce29d67e0, type: 2}
@@ -8108,7 +8108,7 @@ MonoBehaviour:
   itemID: canteen
   displayPrompt: Canteen
   loreDescription: A military grade canteen, brought from the U-33.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 8221742139754883169, guid: bb057bbc65d059b47a1da258fc653b82, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 072f1c67ea246274daf35cccc57eed60, type: 2}
@@ -13928,7 +13928,7 @@ MonoBehaviour:
   displayPrompt: Ribs
   loreDescription: Some meat that the Sto-Lu were cooking in the fire. Probably dinosaur
     meat or deer meat. It's hard to tell.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 21300000, guid: 0d842561c77982e439fd77ee544a7a92, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 9e8cd7c83d11e1a48a811a733b183839, type: 2}
@@ -17219,7 +17219,7 @@ MonoBehaviour:
   displayPrompt: Stone Knife
   loreDescription: A primitive stone knife created by the Sto-Lu. Although it is
     simple, it is still sharp.
-  itemIcon: {fileID: 21300000, guid: eed1f27ed47ef8b4ca831d14dd72ba87, type: 3}
+  itemIcon: {fileID: 366808730366039051, guid: 3937964a7d21d9b45ab240f478e92b53, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: foundKnife
   npcHintDialogue: {fileID: 11400000, guid: 0d24a5ee484796b4db0fbf674c69c2b1, type: 2}

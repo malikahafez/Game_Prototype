@@ -3422,7 +3422,7 @@ MonoBehaviour:
   itemID: shovel
   displayPrompt: Shovel
   loreDescription: A shovel that was used to help build the fort.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 8621255403214094350, guid: 64a7217d70e4d1a41b6a4924847d98a0, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: af7dc3af842f4824ca0ec747ea312982, type: 2}
@@ -13649,11 +13649,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3247415710378517653, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -2.4382935
+      value: -2.4382324
       objectReference: {fileID: 0}
     - target: {fileID: 3247415710378517653, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -23.325226
+      value: -23.325195
       objectReference: {fileID: 0}
     - target: {fileID: 3247415710378517653, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -13686,6 +13686,10 @@ PrefabInstance:
     - target: {fileID: 6126720319922894172, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0.00085788965
+      objectReference: {fileID: 0}
+    - target: {fileID: 6569639182689655289, guid: 016e7fe6a08bf624088e2fab62a55b27, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 26.81897
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14666,7 +14670,7 @@ MonoBehaviour:
   itemID: jerrycan
   displayPrompt: Metal Jerrycan
   loreDescription: A metal jerrycan full of fuel. Useful for starting fires.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 8088153261520965526, guid: 11e27a0806fb25143840fb8d3f03744e, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 914ec2eae551ee34d9a8fdd9b10892c3, type: 2}
@@ -16307,7 +16311,7 @@ MonoBehaviour:
   displayPrompt: Comb
   loreDescription: Lys's white comb, one of the few things that remained with her
     after surviving the shipwreck.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: 2615594373207752725, guid: 22ec5ea79d0770349a92c70385b77f3a, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: foundLysComb
   npcHintDialogue: {fileID: 11400000, guid: e41d41cec8e55b3419656455d087c55a, type: 2}
@@ -18837,7 +18841,7 @@ MonoBehaviour:
   itemID: 
   displayPrompt: Torch
   loreDescription: A propane torch which is helpful for making fire.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: -1671208960188949215, guid: 218cc08e64d7c3343b2c1a5baf9ba8e0, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 3ba32d6bcc98c584784e71981b60b6e4, type: 2}
@@ -23346,7 +23350,7 @@ MonoBehaviour:
   itemID: medTape
   displayPrompt: Medical Tape
   loreDescription: Gauze useful for closing up injuries and making splints.
-  itemIcon: {fileID: 0}
+  itemIcon: {fileID: -3046298982644691494, guid: c1fb509c1e53159418750a62f6987ec0, type: 3}
   requiredFlagToCollect: 
   flagToSetOnPickup: 
   npcHintDialogue: {fileID: 11400000, guid: 4e18c8c4874635346b248115d44b23f9, type: 2}
